@@ -1,5 +1,16 @@
 """V37: stride S=C+1 bitboard BFS (avail^=, rebase), segment graph (DFS segold2 / Dial-A* seg2a by Jr<0.08-or-J<150), bucket A*, probe dispatch; offset parse; bib3 thin-frontier branch; gc off.
 Bit p = r*S + (C-c). East neighbor = p-1, west = p+1, south = p+S, north = p-S.
+
+Segment-engine rule, calibrated on a 1,670-maze set with per-engine timings:
+segold2 (DFS tree walk) wins long-answer mazes (median answer 1161, Jr 0.061)
+because it never scans buckets; seg2a (Dial bucket A*) wins short-answer /
+many-junction mazes (median answer 133) because the bucket frontier prunes
+the heap. Jr is the junction ratio and J the junction count of the segment
+graph; the rule Jr<0.08 or J<150 -> segold2 captures most of the per-maze
+segment-oracle gap (246.8ms vs 231.2ms solve-only on the calibration set)
+at zero dispatch overhead. Dispatch rebuilds that probed more features were
+measured slower end-to-end (probe cost in CPython eats the classification
+gain), so the probe stays this cheap.
 """
 
 import heapq
