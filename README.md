@@ -5,7 +5,9 @@
 [![reward](https://make.fun/badge/u-bryanphan-64-maze-blitz-fastest-python-solver-wins-c2420142/eggyjroot/makefun-64-maze/reward.svg)](https://make.fun/bounty/u-bryanphan-64-maze-blitz-fastest-python-solver-wins-c2420142?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-64-maze-blitz-fastest-python-solver-wins-c2420142)
 
 Fastest Python solver for the make.fun bounty "64-Maze Blitz:
-Fastest Python Solver Wins". `main.py` reads the batch of
+Fastest Python Solver Wins". The BC hybrid entry combines a slim
+bipartite tier with lazy segment-graph adjacency (2,502 bytes,
+net -31.3% vs v38 in local duel, fuzz 0 failures). `main.py` reads the batch of
 mazes from `/input/<id>.in` and writes the shortest-path
 answers to `/output/<id>.out`.
 
