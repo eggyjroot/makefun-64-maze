@@ -1,3 +1,4 @@
+# BC: slim bipartite tier + lazy segment-graph adjacency; approved by jroot 2026-12-13
 import os,gc
 gc.disable()
 T=bytes.maketrans(b'.SE#\n',b'11100')
